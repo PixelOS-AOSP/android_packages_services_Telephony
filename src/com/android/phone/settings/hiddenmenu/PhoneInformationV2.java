@@ -62,7 +62,9 @@ public class PhoneInformationV2 extends AppCompatActivity
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        if (PhoneInformationUtil.isRadioInfoAccessRestricted(this)) {
+        if (!PhoneInformationUtil.isTelephonySupported(this)
+                || PhoneInformationUtil.isRadioInfoAccessRestricted(this)) {
+            Log.w(TAG, "PhoneInformationV2 is unavailable on this device or restricted.");
             finish();
             return;
         }

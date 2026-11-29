@@ -1141,6 +1141,20 @@ public class PhoneInformationUtil {
     }
 
     /**
+     * Returns whether the telephony stack (PhoneGlobals / PhoneFactory) is initialized on this
+     * device. Matches the guard in {@link com.android.phone.PhoneGlobals#onCreate()}.
+     */
+    public static boolean isTelephonySupported(Context context) {
+        if (context == null) {
+            return false;
+        }
+        PackageManager pm = context.getPackageManager();
+        return (pm != null && pm.hasSystemFeature(PackageManager.FEATURE_TELEPHONY))
+                || context.getResources().getBoolean(
+                        com.android.internal.R.bool.config_force_phone_globals_creation);
+    }
+
+    /**
      * Checks if the RadioInfo access is restricted for ANY active phone.
      * If there are no active phones, it checks the default config.
      * Returns true if the activity should be restricted (i.e., any SIM is restricted).

@@ -498,7 +498,9 @@ public class RadioInfo extends CollapsingToolbarBaseActivity {
     @Override
     public void onCreate(Bundle icicle) {
         super.onCreate(icicle);
-        if (PhoneInformationUtil.isRadioInfoAccessRestricted(this)) {
+        if (!PhoneInformationUtil.isTelephonySupported(this)
+                || PhoneInformationUtil.isRadioInfoAccessRestricted(this)) {
+            Log.w(TAG, "RadioInfo is unavailable on this device or restricted.");
             finish();
             return;
         }
